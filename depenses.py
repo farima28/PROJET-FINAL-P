@@ -29,6 +29,35 @@ def modifier_depenses(numero,montant,categorie,date,description):
 def afficher_depenses():
     for depense in depenses:
         print(depense)
+        
+def filtrer_par_periode(date_debut, date_fin):
+
+    return [
+
+        d for d in depenses
+
+        if date_debut <= d["date"] <= date_fin
+
+    ]
+
+def filtrer_par_categorie(categorie):
+
+    return [
+
+        d for d in depenses
+
+        if d["categorie"].lower() == categorie.lower()
+
+    ]
+
+def filtrer_par_montant(minimum, maximum):
+
+    return [
+
+        d for d in depenses
+
+        if minimum <= d["montant"] <= maximum
+    ]
     
         
     
