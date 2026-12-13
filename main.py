@@ -1,4 +1,6 @@
 import depenses as dp
+import persisttence as ps
+
 
 from utils import(
     saisir_utilisateur,
@@ -6,13 +8,8 @@ from utils import(
     modifier_utilisateur
 )
 
-utlisateur={
-    "prenom":"",
-    "nom":"",
-    "age":0,
-    "courriel":""
-    
-}
+utilisateur = ps.charger_utilisateur()
+dp.depenses = ps.charger_depenses()
 
 
 
@@ -34,10 +31,10 @@ while True:
 
     if choix == "1":
 
-        if utlisateur["prenom"] == "":
-            saisir_utilisateur(utlisateur)
+        if utilisateur["prenom"] == "":
+            saisir_utilisateur(utilisateur)
         else:
-            afficher_utilisateur(utlisateur)
+            afficher_utilisateur(utilisateur)
 
             print("1. Modifier le profil")
             print("0. Retour")
@@ -45,7 +42,7 @@ while True:
             action = input("Votre choix : ")
 
             if action == "1":
-                modifier_utilisateur(utlisateur)
+                modifier_utilisateur(utilisateur)
 
     elif choix == "2":
 
