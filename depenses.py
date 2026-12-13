@@ -25,6 +25,10 @@ def modifier_depenses(numero,montant,categorie,date,description):
         depenses[indice]["description"]=description
         return True
     return False
+
+def afficher_depenses():
+    for depense in depenses:
+        print(depense)
     
         
     
