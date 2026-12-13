@@ -59,5 +59,35 @@ def filtrer_par_montant(minimum, maximum):
         if minimum <= d["montant"] <= maximum
     ]
     
+def montant_total():
+
+    return sum(d["montant"] for d in depenses)
+
+def depense_moyenne():
+
+    if len(depenses) == 0:
+
+        return 0
+
+    return montant_total() / len(depenses)
+
+def depense_plus_elevee():
+
+    if len(depenses) == 0:
+
+        return None
+
+    return max(depenses, key=lambda d: d["montant"])
+
+def total_par_categorie():
+
+    totaux = {}
+
+    for d in depenses:
+
+        categorie = d["categorie"]
+
+        totaux[categorie] = totaux.get(categorie, 0) + d["montant"]
+    
         
     
