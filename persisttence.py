@@ -31,3 +31,14 @@ def sauvegarder_depenses(depenses):
     with open("depenses.json", "w", encoding="utf-8") as fichier:
 
         json.dump(depenses, fichier, indent=4, ensure_ascii=False)
+        
+def charger_depenses():
+
+    try:
+
+        with open("depenses.json", "r", encoding="utf-8") as fichier:
+
+            return json.load(fichier)
+
+    except FileNotFoundError:
+        return[]
