@@ -25,3 +25,9 @@ def charger_utilisateur():
             "courriel": ""
 
         }
+        
+def sauvegarder_depenses(depenses):
+
+    with open("depenses.json", "w", encoding="utf-8") as fichier:
+
+        json.dump(depenses, fichier, indent=4, ensure_ascii=False)
